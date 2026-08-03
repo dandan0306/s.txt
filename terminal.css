@@ -1,0 +1,212 @@
+/* ============================================================
+   S.txt — Aba Principal (terminal de comando)
+   ============================================================ */
+
+.command-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 38vh;
+  gap: var(--space-4);
+}
+
+.terminal-input-wrap {
+  width: 100%;
+  max-width: 440px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+}
+
+#command-input {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  resize: none;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+  min-height: 24px;
+  max-height: 160px;
+}
+
+#command-input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+.terminal-send-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 440px;
+}
+
+.terminal-send {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  transition: color .15s ease, border-color .15s ease;
+}
+
+/* ---------- Blocos de saída (respostas do sistema) ---------- */
+
+.output-stack {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* histórico: só as 2 ordens mais recentes ficam por inteiro (blocos
+   são inseridos no topo, então o 1º filho é sempre o mais novo) */
+.output-stack > .output-block:nth-child(3) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 15%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 15%, transparent 95%);
+}
+
+.output-stack > .output-block:nth-child(n + 4) {
+  display: none;
+}
+
+.output-block {
+  border-left: 2px solid var(--border-strong);
+  padding-left: var(--space-4);
+  animation: output-in 0.2s ease;
+}
+
+.output-block[data-state="ok"] { border-left-color: var(--accent); }
+.output-block[data-state="warn"] { border-left-color: var(--priority-media); }
+.output-block[data-state="error"] { border-left-color: var(--priority-alta); }
+
+@keyframes output-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.output-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.output-block[data-state="ok"] .output-label { color: var(--accent); }
+.output-block[data-state="warn"] .output-label { color: var(--priority-media); }
+.output-block[data-state="error"] .output-label { color: var(--priority-alta); }
+
+.output-summary-name {
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+.output-summary-meta {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.output-note {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: var(--space-2);
+}
+
+/* ---------- Seletor de prioridade ---------- */
+
+.priority-picker {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.priority-option {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.priority-option.selected {
+  border-color: currentColor;
+}
+.priority-option[data-p="alta"].selected { color: var(--priority-alta); }
+.priority-option[data-p="media"].selected { color: var(--priority-media); }
+.priority-option[data-p="baixa"].selected { color: var(--priority-baixa); }
+.priority-option[data-p="nenhuma"].selected { color: var(--text); border-color: var(--text-muted); }
+
+/* ---------- Campo de preenchimento pendente ---------- */
+
+.missing-field {
+  margin-top: var(--space-3);
+}
+
+.missing-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--priority-media);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
+}
+
+.missing-field input {
+  width: 100%;
+  background: var(--panel-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  font-size: 17px;
+}
+
+/* ---------- Ambiguidade de data / opções ---------- */
+
+.option-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.option-chip {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+.option-chip.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+}

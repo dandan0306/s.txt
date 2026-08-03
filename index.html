@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#09090a">
+<title>S.txt</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="S.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="terminal.css">
+<link rel="stylesheet" href="calendar.css">
+</head>
+<body>
+
+<div id="app-shell">
+
+  <div class="topbar">
+    <div class="logo-block">
+      <div class="logo">s.txt<span class="caret">_</span></div>
+      <div class="handle mono">@odanielsantoxx</div>
+    </div>
+    <div class="today-date mono" id="topbar-date"></div>
+  </div>
+
+  <!-- ============ ABA PRINCIPAL ============ -->
+  <section class="screen" id="screen-principal">
+    <div class="command-center">
+      <div class="terminal-input-wrap">
+        <textarea id="command-input" rows="1" placeholder="ex: academia hoje às 19h" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+      </div>
+      <div class="terminal-send-group">
+        <button class="terminal-send" id="command-send-ordem">mandar ordem ↵</button>
+        <button class="terminal-send secondary" id="command-send-lembrete">marcar lembrete ↵</button>
+      </div>
+    </div>
+
+    <div class="output-stack" id="output-stack"></div>
+  </section>
+
+  <!-- ============ ABA CALENDÁRIO ============ -->
+  <section class="screen" id="screen-calendario" hidden>
+    <div id="calendar-search-wrap"></div>
+    <div class="cal-back-row" id="cal-back-row" hidden>
+      <button type="button" class="cal-back-pill" id="cal-back-btn">
+        <span>&#8249;</span> <span id="cal-back-label"></span>
+      </button>
+    </div>
+    <div class="weekday-row" id="weekday-row"></div>
+    <div id="calendar-months"></div>
+    <div id="calendar-week-strip" class="week-strip" hidden></div>
+    <div id="calendar-day-view" class="day-view" hidden>
+      <div id="day-view-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABA HOJE ============ -->
+  <section class="screen" id="screen-hoje" hidden>
+    <div id="hoje-content"></div>
+  </section>
+
+  <!-- ============ ABA PRIORIDADES ============ -->
+  <section class="screen" id="screen-prioridades" hidden>
+    <div id="prioridades-content"></div>
+  </section>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-tab="principal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+      Principal
+    </button>
+    <button class="tab-btn" data-tab="calendario">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+      Calendário
+    </button>
+    <button class="tab-btn" data-tab="hoje">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      Hoje
+    </button>
+    <button class="tab-btn" data-tab="prioridades">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.8L21 11l-6.6 2.2L12 20l-2.4-6.8L3 11l6.6-2.2z"/></svg>
+      Prioridades
+    </button>
+  </nav>
+
+</div>
+
+<script src="parser.js"></script>
+<script src="occurrences.js"></script>
+<script src="edit-commands.js"></script>
+<script src="store-indexeddb.js"></script>
+<script src="app.js"></script>
+<script src="ui-common.js"></script>
+<script src="ui-principal.js"></script>
+<script src="ui-calendar.js"></script>
+<script src="ui-hoje.js"></script>
+<script src="ui-prioridades.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
