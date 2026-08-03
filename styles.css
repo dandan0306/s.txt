@@ -125,7 +125,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4) var(--space-5) var(--space-3);
+  padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-5) var(--space-3);
   flex-shrink: 0;
   border-bottom: 1px solid #ffffff;
 }
